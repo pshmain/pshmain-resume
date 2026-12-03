@@ -1,5 +1,6 @@
 import type { FocusEvent, PointerEvent } from 'react';
-import { resume, showcaseRoles, type RoleId } from '@/data/resume';
+import { companyName, resume, showcaseRoles, type RoleId } from '@/data/resume';
+import { CompanyName } from '@/components/CompanyName';
 import { cx } from '@/lib/cx';
 import { revealStep } from '@/lib/motion';
 import { Sheet } from '@/components/drawing/Sheet';
@@ -31,7 +32,7 @@ const same = (a: Focus, b: Focus): boolean =>
 export function BillOfMaterials({ focus, pinned, activeGroup, lit, onPreview, onPin }: Props) {
   const { sections, skills, ui } = resume;
   const total = skills.reduce((n, g) => n + g.skills.length, 0);
-  const usedAt = lit ? showcaseRoles.filter((r) => lit.includes(r.id)).map((r) => r.company) : [];
+  const usedAt = lit ? showcaseRoles.filter((r) => lit.includes(r.id)).map(companyName) : [];
 
   // Mouse only: a tap fires pointerenter too, which would leave a preview stuck on touch screens.
   const hover = (next: Focus) => (e: PointerEvent<HTMLButtonElement>) => {
@@ -63,7 +64,7 @@ export function BillOfMaterials({ focus, pinned, activeGroup, lit, onPreview, on
       <p className={styles.legend} aria-hidden="true">
         {showcaseRoles.map((r) => (
           <span key={r.id}>
-            <span className={styles.legendKey}>{r.showcase.monogram}</span> {r.company}
+            <span className={styles.legendKey}>{r.showcase.monogram}</span> <CompanyName role={r} />
           </span>
         ))}
         <span>● {ui.used}</span>
@@ -106,7 +107,7 @@ export function BillOfMaterials({ focus, pinned, activeGroup, lit, onPreview, on
                     <th scope="col">{ui.bomComponent}</th>
                     {showcaseRoles.map((r) => (
                       <th key={r.id} scope="col">
-                        {ui.bomUsedIn} {r.company}
+                        {ui.bomUsedIn} {companyName(r)}
                       </th>
                     ))}
                   </tr>

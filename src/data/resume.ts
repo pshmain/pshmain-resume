@@ -1,5 +1,5 @@
 // All page copy, typed. Components read from this object and never hardcode text.
-// Résumé content follows public/Peter_Shmain_Resume.docx (revised 2026-09-02). The
+// Résumé content follows public/Peter_Shmain_Resume.pdf (revised 2026-12-03). The
 // dashboard-only copy (stats, schematic lanes, callouts, slide labels, UI strings) is condensed
 // from it and adds no new claims; see design/blueprint.md and design/DEVIATIONS.md.
 
@@ -71,6 +71,8 @@ export interface Role {
   kicker: string;
   company: string;
   formerName?: string;
+  /** A short note on the company, shown in brackets after its name wherever it appears. */
+  companyNote?: string;
   href?: string;
   domain?: string;
   location: string;
@@ -299,9 +301,10 @@ export const resume: Resume = {
       title: 'Full-Stack Engineer',
       kicker: 'Full-Stack Engineer',
       company: 'Provenance',
+      companyNote: 'Acquired',
       location: 'Remote',
       start: 'Aug 2025',
-      end: 'Present',
+      end: 'Nov 2026',
       bullets: [
         "Lead developer on the ordination-documents suite. Rebuilt a failing third-party pipeline handling a significant amount of the company's customers and revenue into a first-party system, cutting document processing and delivery time by roughly two-thirds on a $750K annual revenue line.",
         'Scoped and prioritized work directly with the CTO and Head of Product. Continuously cross collaborated across the organization in order to pivot to most needed ongoing product improvements.',
@@ -625,15 +628,15 @@ export const resume: Resume = {
   download: {
     label: 'Download résumé',
     short: 'Résumé',
-    href: '/Peter_Shmain_Resume.docx',
-    filename: 'Peter_Shmain_Resume.docx',
+    href: '/Peter_Shmain_Resume.pdf',
+    filename: 'Peter_Shmain_Resume.pdf',
   },
   colophon: 'Drawn to spec. Built to ship.',
   drawing: { number: 'PS-0001', scale: '1:1' },
   revisions: [
     { rev: 'A', description: 'Student: Mechanical engineering, CSU Northridge', date: '2022' },
     { rev: 'B', description: 'Business Owner: Co-founded Shmizzys Garage', date: '2022' },
-    { rev: 'C', description: 'Full-stack engineer: Provenance, CoDriverHQ, Sneakerhead', date: '2024' },
+    { rev: 'C', description: 'Full-stack engineer: Provenance (Acquired), CoDriverHQ, Sneakerhead', date: '2024' },
     { rev: 'D', description: 'Your team', date: 'Pending approval', open: true },
   ],
   ui: {
@@ -741,6 +744,11 @@ export type ShowcaseRole = Role & { showcase: Showcase };
 
 /** The roles the Work explorer shows, newest first. */
 export const showcaseRoles: ShowcaseRole[] = resume.roles.filter((r): r is ShowcaseRole => !!r.showcase);
+
+/** The company as the page names it: "Provenance (Acquired)". */
+export function companyName(role: Role): string {
+  return role.companyNote ? `${role.company} (${role.companyNote})` : role.company;
+}
 
 /** Roles that list a skill, in page order. */
 export function rolesForSkill(name: string): RoleId[] {

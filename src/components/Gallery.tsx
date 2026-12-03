@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react';
-import { resume, type Callout, type ShowcaseRole } from '@/data/resume';
+import { companyName, resume, type Callout, type ShowcaseRole } from '@/data/resume';
 import { findShot, type ShotImage } from '@/assets/shots';
 import { cx } from '@/lib/cx';
 import { BrowserFrame, PhoneFrame } from '@/components/DeviceFrame';
@@ -108,7 +108,7 @@ export function Gallery({ role }: Props) {
   );
 
   return (
-    <div className={styles.gallery} role="group" aria-label={`${role.company}: ${ui.gallery}`} onKeyDown={onStageKey}>
+    <div className={styles.gallery} role="group" aria-label={`${companyName(role)}: ${ui.gallery}`} onKeyDown={onStageKey}>
       <div className={styles.stage}>
         {slides.map((slide, i) => (
           <figure key={slide.label} className={styles.slide} data-current={i === index || undefined}>
@@ -191,7 +191,7 @@ export function Gallery({ role }: Props) {
         <dialog
           ref={dialog}
           className={styles.lightbox}
-          aria-label={`${role.company}: ${ui.gallery}`}
+          aria-label={`${companyName(role)}: ${ui.gallery}`}
           onClose={() => setZoom(null)}
           onKeyDown={onDialogKey}
           onClick={(e) => {

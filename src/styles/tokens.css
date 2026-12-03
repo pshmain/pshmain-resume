@@ -140,6 +140,8 @@
   --text-stat: clamp(2rem, 3.4vw, 2.875rem); /* 32-46px */
   --text-name: clamp(2.75rem, 7.2vw, 6.25rem); /* 44-100px */
   --text-name-print: 2.5rem;
+  /* A note after a company name, "(Acquired)": 60% of the name, never under a drawing label. */
+  --text-note: max(var(--text-micro), 0.6em);
 
   --leading-none: 1;
   --leading-tight: 1.05;
@@ -202,7 +204,7 @@
   --schematic-note: 12px;
   --schematic-lane: 11px;
   --dash: 5 4; /* superseded (Rev A) linework */
-  --timeline-label: 200px;
+  --timeline-label: 224px; /* fits "Provenance (Acquired)" on one line */
   --timeline-row: 32px;
   --timeline-bar: 12px;
   --balloon: 22px;

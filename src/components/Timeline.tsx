@@ -1,5 +1,6 @@
 import type { CSSProperties, MouseEvent } from 'react';
-import { resume, type RoleId } from '@/data/resume';
+import { companyName, resume, type RoleId } from '@/data/resume';
+import { CompanyName } from '@/components/CompanyName';
 import { formatSpan, toMonth, yearOf } from '@/lib/months';
 import { cx } from '@/lib/cx';
 import styles from './Timeline.module.css';
@@ -52,7 +53,9 @@ export function Timeline({ selected, picked, onSelect, lit }: Props) {
               )}
             >
               <span className={styles.label}>
-                <span className={styles.company}>{role.company}</span>
+                <span className={styles.company}>
+                  <CompanyName role={role} />
+                </span>
                 <span className={styles.kicker}>{role.kicker}</span>
                 <span className={styles.dates}>
                   {role.start}
@@ -74,7 +77,7 @@ export function Timeline({ selected, picked, onSelect, lit }: Props) {
                     aria-current={(picked && role.id === selected) || undefined}
                     onClick={onClick}
                   >
-                    <span className="sr-only">{role.company}</span>
+                    <span className="sr-only">{companyName(role)}</span>
                     <span className={styles.measure} aria-hidden="true">
                       <span className={styles.measureText}>{formatSpan(start, end)}</span>
                     </span>

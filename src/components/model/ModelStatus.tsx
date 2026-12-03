@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { resume, showcaseRoles } from '@/data/resume';
+import { companyName, resume, showcaseRoles } from '@/data/resume';
 import { cx } from '@/lib/cx';
 import { groupNo } from '@/lib/groupNo';
 import { Icon } from '@/components/Icon';
@@ -22,7 +22,7 @@ function describe(part: Part): { title: string; lines: string[]; action: string 
   const { ui, skills, roles, stats, education } = resume;
   if (part.kind === 'layer') {
     const group = skills[part.index]!;
-    const users = showcaseRoles.filter((_, p) => usage[p]![part.index]).map((r) => r.company);
+    const users = showcaseRoles.filter((_, p) => usage[p]![part.index]).map(companyName);
     return {
       title: `${ui.cylinder} ${groupNo(part.index)} · ${group.label}`,
       lines: [group.skills.map((s) => s.name).join(', '), `${ui.firesIn} ${users.join(', ')}`],
@@ -33,6 +33,7 @@ function describe(part: Part): { title: string; lines: string[]; action: string 
     const role = showcaseRoles[part.index]!;
     const used = skills.filter((_, l) => usage[part.index]![l]).map((g) => g.label);
     return {
+      // The configuration names the project as the engine does: no company note.
       title: `${ui.configuration} · ${role.company}`,
       lines: [
         `${role.title} · ${role.start}${ui.dateSeparator}${role.end}`,
@@ -54,7 +55,7 @@ function describe(part: Part): { title: string; lines: string[]; action: string 
     const first = roles[roles.length - 1]!;
     return {
       title,
-      lines: [`${roles.length} ${ui.rolesSince} ${first.start}: ${roles.map((r) => r.company).join(', ')}`, ui.crankNote],
+      lines: [`${roles.length} ${ui.rolesSince} ${first.start}: ${roles.map(companyName).join(', ')}`, ui.crankNote],
       action: ui.openCareer,
     };
   }

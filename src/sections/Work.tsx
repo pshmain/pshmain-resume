@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { resume, showcaseRoles, stackForRole, type RoleId, type ShowcaseRole } from '@/data/resume';
+import { CompanyName } from '@/components/CompanyName';
 import { findShot } from '@/assets/shots';
 import { cx } from '@/lib/cx';
 import { Sheet } from '@/components/drawing/Sheet';
@@ -136,7 +137,9 @@ export function Work({ selected, picked, onSelect, lit, activeSkill, mark }: Pro
               </span>
               <span className={styles.tabText}>
                 <span className={styles.tabSheet}>{sheetNo(i)}</span>
-                <span className={styles.company}>{role.company}</span>
+                <span className={styles.company}>
+                  <CompanyName role={role} />
+                </span>
                 <span className={styles.kicker}>
                   {role.kicker}
                   {ui.roleSeparator}
@@ -216,7 +219,7 @@ function RolePanel({ role, sheet, active, activeSkill, marked }: PanelProps) {
             {sheet} · {ui.specifications}
           </span>
           <h3 id={headingId} className={styles.heading}>
-            {role.company}
+            <CompanyName role={role} />
           </h3>
           {role.formerName && (
             <p className={styles.formerLine}>

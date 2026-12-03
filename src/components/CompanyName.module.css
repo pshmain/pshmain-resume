@@ -1,0 +1,9 @@
+.note {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-body);
+  font-size: var(--text-note);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text-3);
+}
